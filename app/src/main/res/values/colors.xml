@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="sky_mist">#FFB3DDFF</color>
+    <color name="sky_primary">#FF4299DF</color>
+    <color name="sky_deep">#FF1F6FB5</color>
+    <color name="sun_cream">#FFFFFFCC</color>
+    <color name="peach_glow">#FFFFD69E</color>
+    <color name="coral_alert">#FFFF8585</color>
 </resources>
