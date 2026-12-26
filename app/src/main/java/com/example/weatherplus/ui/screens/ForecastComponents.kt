@@ -32,14 +32,8 @@ import androidx.compose.ui.unit.sp
 import com.example.weatherplus.data.remote.DailyForecastDto
 import com.example.weatherplus.data.remote.HourlyForecastDto
 import com.example.weatherplus.data.remote.mapWeatherCodeToDescription
-import com.example.weatherplus.data.repository.CityWeatherBundle
-import com.example.weatherplus.ui.components.EmptySelectionCard
-import com.example.weatherplus.ui.components.GlassCard
-import com.example.weatherplus.ui.components.HourlyTemperatureChartCard
 import com.example.weatherplus.ui.components.WeatherIllustration
 import com.example.weatherplus.ui.theme.ActivePillNavy
-import com.example.weatherplus.ui.theme.GlassBorder
-import com.example.weatherplus.ui.theme.GlassWhiteSoft
 import com.example.weatherplus.ui.theme.InkPrimary
 import com.example.weatherplus.ui.theme.InkSecondary
 import com.example.weatherplus.ui.theme.SkyDeep
@@ -49,117 +43,7 @@ import com.example.weatherplus.ui.theme.SunCream
 import com.example.weatherplus.ui.theme.WeatherGradients
 
 @Composable
-fun HourlyScreenContent(
-    bundle: CityWeatherBundle?,
-    onGoToSearch: () -> Unit,
-    onSwitchToDaily: () -> Unit
-) {
-    val hourly = bundle?.forecast?.hourly
-    if (bundle == null || hourly == null || hourly.time.isEmpty() || hourly.temperatures.isEmpty()) {
-        EmptySelectionCard(
-            title = "Prévisions horaires indisponibles",
-            message = "Sélectionnez ou recherchez d'abord une ville pour afficher le graphique et les prévisions horaires.",
-            actionLabel = "Rechercher une ville",
-            onAction = onGoToSearch
-        )
-        return
-    }
-
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        ForecastSegmentedToggle(
-            isDailySelected = false,
-            onSelectHourly = {},
-            onSelectDaily = onSwitchToDaily
-        )
-
-        ForecastCityHeader(
-            cityName = bundle.city.name,
-            currentTemp = bundle.forecast.current?.temperature,
-            currentCode = bundle.forecast.current?.weatherCode
-        )
-
-        GlassCard(
-            modifier = Modifier.fillMaxWidth(),
-            cornerRadius = 24.dp,
-            containerColor = GlassWhiteSoft,
-            borderColor = GlassBorder
-        ) {
-            Column(
-                modifier = Modifier.padding(vertical = 14.dp, horizontal = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    text = "Prochaines heures",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = InkPrimary,
-                    modifier = Modifier.padding(horizontal = 6.dp)
-                )
-                HourlyPillStrip(hourly = hourly, maxItems = 12)
-            }
-        }
-
-        HourlyTemperatureChartCard(hourly = hourly)
-    }
-}
-
-@Composable
-fun DailyScreenContent(
-    bundle: CityWeatherBundle?,
-    onGoToSearch: () -> Unit,
-    onSwitchToHourly: () -> Unit
-) {
-    val daily = bundle?.forecast?.daily
-    if (bundle == null || daily == null || daily.time.isEmpty()) {
-        EmptySelectionCard(
-            title = "Prévisions journalières indisponibles",
-            message = "Sélectionnez ou recherchez d'abord une ville pour consulter les prévisions sur 7 jours.",
-            actionLabel = "Rechercher une ville",
-            onAction = onGoToSearch
-        )
-        return
-    }
-
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        ForecastSegmentedToggle(
-            isDailySelected = true,
-            onSelectHourly = onSwitchToHourly,
-            onSelectDaily = {}
-        )
-
-        ForecastCityHeader(
-            cityName = bundle.city.name,
-            currentTemp = bundle.forecast.current?.temperature,
-            currentCode = bundle.forecast.current?.weatherCode
-        )
-
-        GlassCard(
-            modifier = Modifier.fillMaxWidth(),
-            cornerRadius = 24.dp,
-            containerColor = GlassWhiteSoft,
-            borderColor = GlassBorder
-        ) {
-            Column(
-                modifier = Modifier.padding(vertical = 14.dp, horizontal = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    text = "Vue rapide",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = InkPrimary,
-                    modifier = Modifier.padding(horizontal = 6.dp)
-                )
-                DailyPillStrip(daily = daily)
-            }
-        }
-
-        DailyForecastSection(daily = daily)
-    }
-}
-
-@Composable
-private fun ForecastSegmentedToggle(
+internal fun ForecastSegmentedToggle(
     isDailySelected: Boolean,
     onSelectHourly: () -> Unit,
     onSelectDaily: () -> Unit
@@ -211,7 +95,7 @@ private fun ForecastSegmentedToggle(
 }
 
 @Composable
-private fun ForecastCityHeader(
+internal fun ForecastCityHeader(
     cityName: String,
     currentTemp: Double?,
     currentCode: Int?

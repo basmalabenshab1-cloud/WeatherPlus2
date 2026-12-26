@@ -12,16 +12,10 @@ import com.example.weatherplus.data.local.sqlite.RecentSearchDbHelper
 import com.example.weatherplus.data.local.sqlite.RecentSearchItem
 import com.example.weatherplus.data.remote.GeocodingResult
 import com.example.weatherplus.data.remote.NetworkModule
-import com.example.weatherplus.data.remote.WeatherForecastResponse
 import com.example.weatherplus.data.remote.mapWeatherCodeToDescription
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
-
-data class CityWeatherBundle(
-    val city: GeocodingResult,
-    val forecast: WeatherForecastResponse
-)
 
 class WeatherRepository(
     context: Context,

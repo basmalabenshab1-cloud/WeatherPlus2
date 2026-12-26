@@ -24,24 +24,6 @@ enum class AppScreen(val label: String, val icon: ImageVector) {
     COMPARISON("Comparaison", Icons.Outlined.CompareArrows)
 }
 
-enum class PrimaryNavTab(
-    val label: String,
-    val icon: ImageVector,
-    val defaultScreen: AppScreen
-) {
-    HOME("Accueil", Icons.Outlined.Home, AppScreen.DASHBOARD),
-    SEARCH("Recherche", Icons.Outlined.Search, AppScreen.SEARCH),
-    FORECAST("Prévisions", Icons.Outlined.Schedule, AppScreen.HOURLY),
-    FAVORITES("Favoris", Icons.Outlined.FavoriteBorder, AppScreen.FAVORITES);
-
-    fun matches(screen: AppScreen): Boolean = when (this) {
-        HOME -> screen == AppScreen.DASHBOARD || screen == AppScreen.DETAILS
-        SEARCH -> screen == AppScreen.SEARCH
-        FORECAST -> screen == AppScreen.HOURLY || screen == AppScreen.DAILY
-        FAVORITES -> screen == AppScreen.FAVORITES
-    }
-}
-
 val WeatherPrimaryScreens = listOf(
     AppScreen.DASHBOARD,
     AppScreen.SEARCH,

@@ -7,7 +7,6 @@ import com.example.weatherplus.data.local.room.FavoriteCityEntity
 import com.example.weatherplus.data.local.room.WeatherAlertEntity
 import com.example.weatherplus.data.local.room.WeatherHistoryEntity
 import com.example.weatherplus.data.local.sqlite.RecentSearchItem
-import com.example.weatherplus.data.repository.CityWeatherBundle
 import com.example.weatherplus.data.repository.WeatherRepository
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -18,18 +17,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-data class WeatherUiState(
-    val isLoading: Boolean = false,
-    val weatherBundle: CityWeatherBundle? = null,
-    val errorMessage: String? = null
-)
-
-data class ComparisonUiState(
-    val isLoading: Boolean = false,
-    val bundles: List<CityWeatherBundle> = emptyList(),
-    val errorMessage: String? = null
-)
 
 class WeatherViewModel(application: Application) : AndroidViewModel(application) {
 

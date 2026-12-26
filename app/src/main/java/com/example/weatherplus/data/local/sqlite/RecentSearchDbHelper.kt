@@ -5,14 +5,6 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-data class RecentSearchItem(
-    val id: Long,
-    val query: String,
-    val latitude: Double?,
-    val longitude: Double?,
-    val searchedAtMillis: Long
-)
-
 class RecentSearchDbHelper(context: Context) : SQLiteOpenHelper(
     context.applicationContext,
     DATABASE_NAME,
